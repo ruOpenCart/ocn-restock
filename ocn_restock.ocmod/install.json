@@ -1,0 +1,26 @@
+{
+  "name": "OCN: Back in Stock",
+  "description": "Подписка на поступление товара или варианта с подтверждением адреса и однократным уведомлением.",
+  "code": "ocn_restock",
+  "version": "1.0.0-beta.1",
+  "author": "OCN",
+  "link": "",
+  "compatibility": {
+    "opencart_min": "4.1.0.4",
+    "opencart_tested": [
+      "4.1.0.4"
+    ],
+    "php_min": "8.1"
+  },
+  "ocn": {
+    "release": {
+      "repository": "ruOpenCart/ocn-restock",
+      "asset": "ocn_restock.ocmod.zip"
+    },
+    "menu": {
+      "route": "extension/ocn_restock/module/restock",
+      "icon": "fa-solid fa-bell",
+      "sort_order": 82
+    }
+  }
+}

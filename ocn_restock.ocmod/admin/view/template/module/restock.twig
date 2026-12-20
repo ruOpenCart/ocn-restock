@@ -1,0 +1,90 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for crumb in breadcrumbs %}<li class="breadcrumb-item"><a href="{{ crumb.href }}">{{ crumb.text }}</a></li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid" id="ocn-restock-editor">
+    <div class="restock-actions">
+      {% if can_modify %}
+        <span class="me-auto text-warning" data-unsaved hidden>{{ text_unsaved }}</span>
+        <button type="button" class="btn btn-light" data-settings-reset data-confirm="{{ text_settings_reset|escape('html_attr') }}"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> {{ button_settings_reset }}</button>
+      {% endif %}
+      <a class="btn btn-light" data-back href="{{ back }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ button_editor_back }}</a>
+      {% if can_modify %}
+        <button type="submit" form="form-module" class="btn btn-outline-primary"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> {{ button_save }}</button>
+        <button type="submit" form="form-module" class="btn btn-primary" data-close><i class="fa-solid fa-check" aria-hidden="true"></i> {{ button_save_close }}</button>
+      {% endif %}
+    </div>
+    <form id="form-module" class="card" action="{{ save }}" method="post" data-failure="{{ error_request }}">
+      <div class="restock-tabs nav nav-tabs" role="tablist" aria-label="{{ text_edit }}">
+        {% for tab in can_modify ? ['general','settings_history','settings_backups','version'] : ['general','version'] %}
+          <button type="button" id="restock-tab-{{ tab }}" class="nav-link{% if loop.first %} active{% endif %}" role="tab" data-tab="{{ tab }}" data-bs-toggle="tab" data-bs-target="#restock-{{ tab }}" aria-controls="restock-{{ tab }}" aria-selected="{{ loop.first ? 'true' : 'false' }}">{{ _context['tab_' ~ tab] }}</button>
+        {% endfor %}
+      </div>
+      <div role="status" hidden data-message></div>
+      <div class="tab-content card-body">
+        <section class="tab-pane active" id="restock-general" role="tabpanel" aria-labelledby="restock-tab-general" tabindex="0">
+          <input type="hidden" name="store_id" value="{{ store_id }}"/>
+          <fieldset class="restock-intro"{% if not can_modify %} disabled{% endif %}>
+            <legend>{{ stores[store_id].name }} <small class="text-muted">#{{ store_id }}</small></legend>
+            <div class="form-check form-switch form-switch-lg mb-0">
+              <input type="hidden" name="module_restock_status" value="0"/>
+              <input type="checkbox" role="switch" name="module_restock_status" id="input-status" value="1" class="form-check-input" aria-describedby="help-status"{% if status %} checked{% endif %}/>
+              <label for="input-status" class="form-check-label fw-semibold">{{ entry_status }}</label>
+            </div>
+            <div id="help-status" class="form-text">{{ text_status_help }}</div>
+          </fieldset>
+          <h2>{{ text_queue }}</h2>
+          <p class="text-muted">{{ text_store_help }}</p>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle" data-restock-queue>
+              <thead>
+                <tr>
+                  <th scope="col">{{ column_store }}</th>
+                  <th scope="col">{{ column_pending }}</th>
+                  <th scope="col">{{ column_active }}</th>
+                  <th scope="col">{{ column_sending }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for id, store in stores %}
+                  <tr{% if id == store_id %} class="table-active"{% endif %}>
+                    <th scope="row">
+                      {% if id == store_id %}{{ store.name }} <span class="badge bg-primary">{{ text_active_store }}</span>
+                      {% else %}<a href="{{ store.href }}" data-store="{{ id }}">{{ store.name }}</a>{% endif %}
+                    </th>
+                    {% for state in ['pending','active','sending'] %}
+                      <td data-state="{{ state }}">{{ totals[id][state]|default(0) }}</td>
+                    {% endfor %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <div class="restock-cron">
+            <h2>{{ text_cron }}</h2>
+            {% if cron.status %}<span class="badge bg-success">{{ text_cron_on }}</span>
+            {% else %}<span class="badge bg-warning text-dark">{{ text_cron_off }}</span>{% endif %}
+            <p class="mt-2 mb-0">{{ text_cron_help }}</p>
+          </div>
+        </section>
+        {% if can_modify %}
+          <section class="tab-pane" role="tabpanel" id="restock-settings_history" aria-labelledby="restock-tab-settings_history" tabindex="0" hidden
+                   data-settings-history data-url="{{ settings_history_url }}" data-kind="restock" data-id="{{ store_id }}" data-labels="{{ history_labels|escape('html_attr') }}"></section>
+          <section class="tab-pane" role="tabpanel" id="restock-settings_backups" aria-labelledby="restock-tab-settings_backups" tabindex="0" data-settings-backups hidden></section>
+        {% endif %}
+        <section class="tab-pane" id="restock-version" role="tabpanel" aria-labelledby="restock-tab-version" tabindex="0">{{ version_panel }}</section>
+      </div>
+    </form>
+  </div>
+</div>
+{% if can_modify %}
+<script src="../extension/ocn_restock/admin/view/javascript/kit/settings-history.js?v={{ settings_history_revision }}" defer></script>
+<script src="../extension/ocn_restock/admin/view/javascript/restock.js?v={{ script_revision }}" defer></script>
+{% endif %}
+{{ footer }}
