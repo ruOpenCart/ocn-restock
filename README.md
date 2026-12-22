@@ -1,5 +1,13 @@
 # OCN: Уведомления о наличии
 
+> **Вы используете это ПО на свой страх и риск. Автор не несёт никакой ответственности**
+>
+> Ошибки настройки могут остановить рассылку уведомлений о поступлении товаров. Сначала проверьте действие на тестовом магазине. Применяйте изменения в действующем магазине, только если понимаете последствия. Перед опасной операцией сделайте независимую резервную копию файлов и базы данных.
+>
+> **You use this software at your own risk. The author accepts no liability whatsoever.**
+>
+> Configuration errors can stop stock notifications. Test the action on a test store first. Proceed on a live store only if you understand the consequences. Make an independent backup of the files and database before any destructive action.
+
 [Версия 1.0.0](CHANGELOG.md) · OpenCart 4.1.0.4 · PHP от 8.1 · `ocn_restock.ocmod.zip`
 
 Самостоятельный модуль для оригинального OpenCart 4.1.0.4 (минимум и проверенная версия), PHP от 8.1. Включает OCN Kit 0.1.0 и интерфейсы RU/EN. Работает на штатной теме и AI Simple без jQuery на стороне модуля.

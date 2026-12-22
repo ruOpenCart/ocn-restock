@@ -2,8 +2,8 @@
   "name": "OCN: Back in Stock",
   "description": "Подписка на поступление товара или варианта с подтверждением адреса и однократным уведомлением.",
   "code": "ocn_restock",
-  "version": "1.0.1-beta.1",
-  "ocn_schema": {"format": 1, "from": ["1.0.0"], "tables": []},
+  "version": "1.0.1-beta.2",
+  "ocn_schema": {"format": 1, "from": ["1.0.0", "1.0.1-beta.1"], "tables": []},
   "author": "OCN",
   "link": "https://github.com/ruOpenCart/ocn-restock",
   "compatibility": {
@@ -14,6 +14,10 @@
     "php_min": "8.1"
   },
   "ocn": {
+    "notice": {
+      "ru-ru": "Ошибки настройки могут остановить рассылку уведомлений о поступлении товаров.",
+      "en-gb": "Configuration errors can stop stock notifications."
+    },
     "release": {
       "repository": "ruOpenCart/ocn-restock",
       "asset": "ocn_restock.ocmod.zip"
