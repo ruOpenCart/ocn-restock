@@ -10,7 +10,7 @@
 >
 > Configuration errors can stop stock notifications. Test the action on a test store first. Proceed on a live store only if you understand the consequences. Make an independent backup of the files and database before any destructive action.
 
-[Версия 1.0.0](CHANGELOG.md) · OpenCart 4.1.0.4 · PHP от 8.1 · `ocn_restock.ocmod.zip`
+[Версия 1.0.1](CHANGELOG.md) · OpenCart 4.1.0.4 · PHP от 8.1 · `ocn_restock.ocmod.zip`
 
 Самостоятельный модуль для оригинального OpenCart 4.1.0.4 (минимум и проверенная версия), PHP от 8.1. Включает OCN Kit 0.1.0 и интерфейсы RU/EN. Работает на штатной теме и AI Simple без jQuery на стороне модуля.
 

@@ -2,8 +2,8 @@
   "name": "OCN: Back in Stock",
   "description": "Подписка на поступление товара или варианта с подтверждением адреса и однократным уведомлением.",
   "code": "ocn_restock",
-  "version": "1.0.1-beta.2",
-  "ocn_schema": {"format": 1, "from": ["1.0.0", "1.0.1-beta.1"], "tables": []},
+  "version": "1.0.1",
+  "ocn_schema": {"format": 1, "from": ["1.0.0", "1.0.1-beta.1", "1.0.1-beta.2"], "tables": []},
   "author": "OCN",
   "link": "https://github.com/ruOpenCart/ocn-restock",
   "compatibility": {
